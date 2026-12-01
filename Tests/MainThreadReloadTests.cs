@@ -8,6 +8,7 @@ using Microsoft.Extensions.Primitives;
 using NUnit.Framework;
 using UnityEngine.TestTools;
 using Vecerdi.Extensions.Configuration.MainThread;
+using Vecerdi.Extensions.Configuration.Sources;
 
 namespace Vecerdi.Extensions.Configuration.Tests;
 
@@ -37,7 +38,9 @@ public sealed class MainThreadReloadTests {
         var path = Path.Combine(m_Root, "app.json");
         File.WriteAllText(path, """{ "A": "1" }""");
 
-        var config = new ConfigurationBuilder().AddUnityJsonFile(path, reloadOnChange: true).Build();
+        // The default delay collapses an editor's burst of writes; this test makes one write and only waits for it.
+        var source = new JsonFileConfigurationSource(path, optional: true, reloadOnChange: true) { ReloadDelay = TimeSpan.FromMilliseconds(10) };
+        var config = new ConfigurationBuilder().Add(source).Build();
         var fired = 0;
         var firedOnThread = -1;
         using var subscription = ChangeToken.OnChange(config.GetReloadToken, () => {

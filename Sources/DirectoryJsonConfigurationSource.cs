@@ -13,10 +13,13 @@ public sealed class DirectoryJsonConfigurationSource(string directory, string se
     public bool Optional { get; } = optional;
     public bool ReloadOnChange { get; } = reloadOnChange;
 
+    /// <summary>How long the provider waits after the last file event before it reloads. A save arrives as a burst of events.</summary>
+    public TimeSpan ReloadDelay { get; set; } = WatchingConfigurationProvider.DefaultReloadDelay;
+
     public IConfigurationProvider Build(IConfigurationBuilder builder) => new Provider(this);
 
     private sealed class Provider(DirectoryJsonConfigurationSource source)
-        : WatchingConfigurationProvider(source.Directory, source.SearchPattern, includeSubdirectories: false, source.ReloadOnChange) {
+        : WatchingConfigurationProvider(source.Directory, source.SearchPattern, includeSubdirectories: false, source.ReloadOnChange, source.ReloadDelay) {
         protected override Dictionary<string, string?> LoadCore() {
             var data = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
             if (!System.IO.Directory.Exists(source.Directory)) {

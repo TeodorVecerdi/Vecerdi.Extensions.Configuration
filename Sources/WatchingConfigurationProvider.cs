@@ -11,8 +11,10 @@ namespace Vecerdi.Extensions.Configuration.Sources;
 /// save produces, and reloads on the Unity main thread so the reload token fires there.
 /// </summary>
 public abstract class WatchingConfigurationProvider : ConfigurationProvider, IDisposable {
-    private static readonly TimeSpan s_Debounce = TimeSpan.FromMilliseconds(250);
+    /// <summary>How long a provider waits after the last file event before it reloads, unless its source sets another delay.</summary>
+    public static readonly TimeSpan DefaultReloadDelay = TimeSpan.FromMilliseconds(250);
 
+    private readonly TimeSpan m_ReloadDelay;
     private readonly string m_Directory;
     private readonly string m_Filter;
     private readonly bool m_IncludeSubdirectories;
@@ -22,7 +24,8 @@ public abstract class WatchingConfigurationProvider : ConfigurationProvider, IDi
     private IDisposable? m_LifetimeRegistration;
     private bool m_Disposed;
 
-    protected WatchingConfigurationProvider(string directory, string filter, bool includeSubdirectories, bool reloadOnChange) {
+    protected WatchingConfigurationProvider(string directory, string filter, bool includeSubdirectories, bool reloadOnChange, TimeSpan reloadDelay) {
+        m_ReloadDelay = reloadDelay;
         m_Directory = directory;
         m_Filter = filter;
         m_IncludeSubdirectories = includeSubdirectories;
@@ -60,7 +63,7 @@ public abstract class WatchingConfigurationProvider : ConfigurationProvider, IDi
     private void OnFileEvent(object sender, FileSystemEventArgs e) {
         // Editors write in several steps (truncate, write, rename); collapse the burst into one reload.
         m_DebounceTimer ??= new Timer(_ => UnityMainThread.Post(ReloadOnMainThread), null, Timeout.Infinite, Timeout.Infinite);
-        m_DebounceTimer.Change(s_Debounce, Timeout.InfiniteTimeSpan);
+        m_DebounceTimer.Change(m_ReloadDelay, Timeout.InfiniteTimeSpan);
     }
 
     private void ReloadOnMainThread() {

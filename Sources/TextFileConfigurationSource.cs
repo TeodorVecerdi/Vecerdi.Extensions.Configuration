@@ -9,10 +9,13 @@ public sealed class TextFileConfigurationSource(string key, string path, bool op
     public bool Optional { get; } = optional;
     public bool ReloadOnChange { get; } = reloadOnChange;
 
+    /// <summary>How long the provider waits after the last file event before it reloads. A save arrives as a burst of events.</summary>
+    public TimeSpan ReloadDelay { get; set; } = WatchingConfigurationProvider.DefaultReloadDelay;
+
     public IConfigurationProvider Build(IConfigurationBuilder builder) => new Provider(this);
 
     private sealed class Provider(TextFileConfigurationSource source)
-        : WatchingConfigurationProvider(System.IO.Path.GetDirectoryName(source.Path)!, System.IO.Path.GetFileName(source.Path), includeSubdirectories: false, source.ReloadOnChange) {
+        : WatchingConfigurationProvider(System.IO.Path.GetDirectoryName(source.Path)!, System.IO.Path.GetFileName(source.Path), includeSubdirectories: false, source.ReloadOnChange, source.ReloadDelay) {
         protected override Dictionary<string, string?> LoadCore() {
             var data = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
             if (File.Exists(source.Path)) {

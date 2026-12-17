@@ -1,6 +1,7 @@
 <Project Sdk="Unity.Test.Sdk">
     <PropertyGroup>
         <AssemblyName>Vecerdi.Extensions.Configuration.Tests</AssemblyName>
+        <Nullable>enable</Nullable>
         <UnityPlatformInclude>Editor</UnityPlatformInclude>
     </PropertyGroup>
 

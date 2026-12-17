@@ -1,7 +1,7 @@
 using System.Threading;
 using Microsoft.Extensions.Configuration;
-using Vecerdi.Extensions.Lifetime;
 using Vecerdi.Extensions.Configuration.MainThread;
+using Vecerdi.Extensions.Lifetime;
 
 namespace Vecerdi.Extensions.Configuration.Sources;
 

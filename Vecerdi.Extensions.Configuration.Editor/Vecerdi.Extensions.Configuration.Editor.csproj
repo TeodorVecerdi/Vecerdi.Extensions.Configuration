@@ -1,4 +1,4 @@
-<Project Sdk="Unity.Test.Sdk">
+<Project Sdk="Unity.Sdk">
     <PropertyGroup>
         <AssemblyName>Vecerdi.Extensions.Configuration.Editor</AssemblyName>
         <Nullable>enable</Nullable>
@@ -10,9 +10,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <UpmProjectReference Include="UnityEditor.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
-        <UpmProjectReference Include="UnityEngine.TestRunner.gen.csproj" />
         <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
     </ItemGroup>
 

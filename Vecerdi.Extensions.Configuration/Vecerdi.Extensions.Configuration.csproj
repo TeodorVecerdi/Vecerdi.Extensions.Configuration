@@ -13,9 +13,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
-        <Reference Include="Microsoft.Extensions.Configuration.dll" />
-        <Reference Include="Microsoft.Extensions.Primitives.dll" />
-        <Reference Include="System.Text.Json.dll" />
+        <PackageReference Include="Microsoft.Extensions.Configuration" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Primitives" />
     </ItemGroup>
 </Project>

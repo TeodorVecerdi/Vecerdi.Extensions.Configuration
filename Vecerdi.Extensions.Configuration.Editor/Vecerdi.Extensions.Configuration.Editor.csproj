@@ -16,7 +16,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
-        <Reference Include="Microsoft.Extensions.Primitives.dll" />
+        <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" />
+        <PackageReference Include="Microsoft.Extensions.Primitives" />
     </ItemGroup>
 </Project>

@@ -1,0 +1,26 @@
+<Project Sdk="Unity.Sdk">
+    <PropertyGroup>
+        <AssemblyName>Vecerdi.Extensions.Configuration</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <Compile Remove="Tests/**" />
+        <Compile Remove="Editing/**" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Vecerdi.Extensions.DependencyInjection/Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Include="UnityEditor.UI.gen.csproj" />
+        <UpmProjectReference Include="UnityEngine.UI.gen.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <Reference Include="Microsoft.Extensions.Configuration.Abstractions.dll" />
+        <Reference Include="Microsoft.Extensions.Configuration.dll" />
+        <Reference Include="Microsoft.Extensions.Primitives.dll" />
+        <Reference Include="System.Text.Json.dll" />
+    </ItemGroup>
+</Project>

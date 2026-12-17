@@ -1,6 +1,7 @@
 <Project Sdk="Unity.Sdk">
     <PropertyGroup>
         <AssemblyName>Vecerdi.Extensions.Configuration</AssemblyName>
+        <Nullable>enable</Nullable>
     </PropertyGroup>
 
     <ItemGroup>

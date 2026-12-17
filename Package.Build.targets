@@ -1,0 +1,24 @@
+<Project>
+    <!--
+      Import this file from UnityProject.Build.targets to make the hand-written projects here reachable from code that
+      Unity generates the projects for, which only knows projects generated from assembly definitions (<name>.gen.csproj):
+
+      - An assembly definition that references one of these assemblies asks for <name>.gen.csproj, which doesn't exist.
+      - Scripts outside any assembly definition (Assembly-CSharp) reference no hand-written project at all.
+
+      Unity imports a file of this name by itself only from an installed package, and this library is embedded.
+    -->
+    <ItemGroup Condition="$(MSBuildProjectName.StartsWith('Assembly-CSharp'))">
+        <UpmProjectReference Include="Vecerdi.Extensions.Configuration.gen.csproj" />
+        <UpmProjectReference Include="Vecerdi.Extensions.Configuration.Editor.gen.csproj" Condition="$(MSBuildProjectName.StartsWith('Assembly-CSharp-Editor'))" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <UpmProjectReference Update="Vecerdi.Extensions.Configuration.gen.csproj">
+            <_HintPath>$(MSBuildThisFileDirectory)Vecerdi.Extensions.Configuration/Vecerdi.Extensions.Configuration.csproj</_HintPath>
+        </UpmProjectReference>
+        <UpmProjectReference Update="Vecerdi.Extensions.Configuration.Editor.gen.csproj">
+            <_HintPath>$(MSBuildThisFileDirectory)Vecerdi.Extensions.Configuration.Editor/Vecerdi.Extensions.Configuration.Editor.csproj</_HintPath>
+        </UpmProjectReference>
+    </ItemGroup>
+</Project>

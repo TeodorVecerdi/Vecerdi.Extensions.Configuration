@@ -46,10 +46,15 @@ This library names the projects of the other Vecerdi libraries it uses
 the Package Manager, Unity resolves those names itself. Under `Assets/` it doesn't: its list of names covers only
 packages, and a name it doesn't know is dropped without an error, so the build fails on the missing types instead.
 Add this to `UnityProject.Build.targets` at the project root, which Unity imports into every project outside a
-package. It looks up a name Unity left without a path among the projects under `Assets/`, by file name:
+package. It also makes the library usable from assembly definitions, which list its assemblies by name, and from
+scripts outside any assembly definition:
 
 ```xml
 <Project>
+    <!-- Lets assembly definitions, and scripts outside any, use the library. -->
+    <Import Project="$(MSBuildThisFileDirectory)Assets/**/Package.Build.targets" />
+
+    <!-- Finds a project under Assets by its file name. -->
     <ItemGroup>
         <_FirstPartyProject Include="$(MSBuildThisFileDirectory)Assets/**/*.csproj" Exclude="$(MSBuildThisFileDirectory)Assets/**/*~/**" />
         <!-- An item list doesn't expand inside a property function, but metadata that holds one does. -->

@@ -5,7 +5,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../Vecerdi.Extensions.Configuration.csproj" />
+        <ProjectReference Include="../Vecerdi.Extensions.Configuration/Vecerdi.Extensions.Configuration.csproj" />
     </ItemGroup>
 
     <ItemGroup>

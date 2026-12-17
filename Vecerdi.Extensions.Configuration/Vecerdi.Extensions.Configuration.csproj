@@ -4,12 +4,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <Compile Remove="Tests/**" />
-        <Compile Remove="Editing/**" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="../Vecerdi.Extensions.DependencyInjection/Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
+        <ProjectReference Include="../../Vecerdi.Extensions.DependencyInjection/Vecerdi.Extensions.Lifetime/Vecerdi.Extensions.Lifetime.csproj" />
     </ItemGroup>
 
     <ItemGroup>
